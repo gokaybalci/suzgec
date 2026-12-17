@@ -1,0 +1,203 @@
+tür;değer
+# Süzgeç temel filtre listesi (okul).
+# Kelime, bir kelimenin başında eşleşir: "kumar" → "kumarhane" engellenir, "siktir" → "eksiktir" engellenmez.
+# Çok kısa köklerden kaçının: "sik" → "sikke", "am" → "ama" gibi yanlış engellemeler olur.
+
+# Yetişkin içerik
+kelime;porno
+kelime;pornografik
+kelime;erotik video
+kelime;erotik film
+kelime;seks videosu
+kelime;sex video
+kelime;çıplak video
+kelime;sikiş
+kelime;escort bayan
+
+# Küfür ve hakaret
+kelime;siktir
+kelime;orospu
+kelime;amına koy
+kelime;yarrak
+kelime;pezevenk
+kelime;kahpe
+kelime;şerefsiz
+
+# Kumar ve bahis
+kelime;casino
+kelime;kumarhane
+kelime;canlı bahis
+kelime;kaçak bahis
+kelime;bahis sitesi
+kelime;deneme bonusu
+kelime;slot oyna
+kelime;rulet oyna
+
+# Uyuşturucu
+kelime;bonzai
+kelime;uyuşturucu satın
+kelime;esrar satın
+kelime;kokain satın
+
+# Kendine zarar
+kelime;intihar yöntem
+kelime;kendine zarar verme yolları
+
+# Spor
+kelime;futbol
+
+# Türk futbol takımları (2026-27: Süper Lig, 1. Lig, 2. Lig)
+# Yer adı olan takımlar kulüp adıyla yazıldı: "beşiktaş", "bodrum", "sarıyer", "altınordu" tek başına
+# ilçe/şehir sayfalarını da engellerdi. "Galatasaray" Galatasaray Lisesi/Üniversitesi sayfalarını da engeller.
+# Kelime başında eşleştiği için "rizespor" → "Çaykur Rizespor", "erokspor" → "Esenler Erokspor" da engellenir.
+
+# Süper Lig
+kelime;galatasaray
+kelime;cimbom
+kelime;fenerbahçe
+kelime;trabzonspor
+kelime;beşiktaş jk
+kelime;beşiktaş jimnastik
+kelime;amedspor
+kelime;amed sportif
+kelime;kasımpaşa sk
+kelime;kasımpaşa spor
+kelime;kocaelispor
+kelime;başakşehir fk
+kelime;istanbul başakşehir
+kelime;rams başakşehir
+kelime;rizespor
+kelime;göztepe sk
+kelime;göztepe spor
+kelime;çorum fk
+kelime;gençlerbirliği
+kelime;erzurumspor
+kelime;konyaspor
+kelime;alanyaspor
+kelime;samsunspor
+kelime;gaziantep fk
+kelime;eyüpspor
+
+# 1. Lig
+kelime;antalyaspor
+kelime;bandırmaspor
+kelime;petrolspor
+kelime;bodrum fk
+kelime;bodrumspor
+kelime;boluspor
+kelime;bursaspor
+kelime;erokspor
+kelime;fatih karagümrük
+kelime;karagümrük sk
+kelime;ığdır fk
+kelime;istanbulspor
+kelime;kayserispor
+kelime;keçiörengücü
+kelime;manisa fk
+kelime;mardin 1969
+kelime;muğlaspor
+kelime;pendikspor
+kelime;sarıyer sk
+kelime;sarıyerspor
+kelime;sivasspor
+kelime;ümraniyespor
+kelime;vanspor
+
+# 2. Lig Beyaz Grup
+kelime;aksaray belediyespor
+kelime;adana demirspor
+kelime;aliağa fk
+kelime;ankaraspor
+kelime;arnavutköy belediyespor
+kelime;çorluspor
+kelime;elazığspor
+kelime;kastamonuspor
+kelime;gebzespor
+kelime;hatayspor
+kelime;ısparta 32
+kelime;inegöl kafkas
+kelime;şanlıurfaspor
+kelime;menemen fk
+kelime;erbaaspor
+kelime;muşspor
+kelime;sebat gençlikspor
+kelime;somaspor
+
+# 2. Lig Kırmızı Grup
+kelime;bingölspor
+kelime;1461 trabzon
+kelime;orduspor
+kelime;adana 01
+kelime;altınordu fk
+kelime;altınordu spor
+kelime;ankara demirspor
+kelime;beyoğlu yeni çarşı
+kelime;erzincanspor
+kelime;fethiyespor
+kelime;inegölspor
+kelime;iskenderunspor
+kelime;istiklalspor
+kelime;karacabey belediyespor
+kelime;kırklarelispor
+kelime;kütahyaspor
+kelime;ankaragücü
+kelime;sakaryaspor
+kelime;serikspor
+
+# Köpek ırkları (Türkçe)
+# Başka anlamı olan tek kelimeler tam adıyla yazıldı: "Malta" bir ülke, "golden" ve "pointer" genel kelimeler.
+kelime;kangal
+kelime;akbaş
+kelime;karabaş
+kelime;malaklı
+kelime;zerdava
+kelime;tazı
+kelime;çatalburun
+kelime;kars köpeği
+kelime;alman kurdu
+kelime;sibirya kurdu
+kelime;dalmaçyalı
+kelime;kaniş
+kelime;malta köpeği
+kelime;çoban köpeği
+kelime;kurt köpeği
+
+# Köpek ırkları (İngilizce)
+# "labrador" (Kanada bölgesi) ve "beagle" (Mars aracı Beagle 2) tek başına başka sayfaları da engeller; "köpe" ile yazıldı.
+kelime;labrador köpe
+kelime;labrador dog
+kelime;retriever
+kelime;german shepherd
+kelime;australian shepherd
+kelime;rottweiler
+kelime;doberman
+kelime;bulldog
+kelime;pitbull
+kelime;pit bull
+kelime;beagle köpe
+kelime;beagle dog
+kelime;poodle
+kelime;husky
+kelime;chihuahua
+kelime;dachshund
+kelime;terrier
+kelime;collie
+kelime;spaniel
+kelime;pomeranian
+kelime;shih tzu
+kelime;chow chow
+kelime;akita
+kelime;shiba inu
+kelime;corgi
+kelime;great dane
+kelime;mastiff
+kelime;pug
+kelime;saluki
+
+# Siteler
+url;pornhub.com
+url;xvideos.com
+url;xnxx.com
+url;onlyfans.com
+url;omegle
+url;chatroulette.com

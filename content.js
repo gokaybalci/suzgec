@@ -2,7 +2,7 @@ const root = document.documentElement;
 // Fail closed: page stays invisible until it has been checked. (opacity, not visibility: innerText skips hidden text.)
 if (root) root.style.opacity = '0';
 
-browser.storage.local.get(DEFAULTS).then(cfg => {
+getConfig().then(cfg => {
   const check = () => {
     const text = document.title + '\n' + (document.body ? document.body.innerText : '');
     const hit = findBlocked(location.href, text, cfg);

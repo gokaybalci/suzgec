@@ -1,17 +1,42 @@
 // Shared by content.js, options.html and test.js.
 const DEFAULTS = { keywords: ['kangal'], urls: [], schoolName: '', showTerm: false };
 
-// Turkish lowercasing, then ı→i so "INSTAGRAM" (→ "ınstagram") still matches "instagram".
-const norm = s => s.toLocaleLowerCase('tr').replace(/ı/g, 'i');
+// Turkish lowercasing keeps ı and i apart ("sıkış" ≠ "sikiş"), but turns English "INSTAGRAM" into "ınstagram".
+// So text is lowercased both ways and a term matches if either way contains it.
+// shortcut: all-caps Turkish ("SIKIŞ") also matches "sikiş" the English way; rare, fix with per-word language detection if it bites.
+const norm = s => s.toLocaleLowerCase('tr');
+
+// Keyword must start a word: Turkish adds suffixes ("kumar" → "kumarhane" still matches)
+// but bad words also hide mid-word ("eksiktir" ⊃ "siktir", "tamamına" ⊃ "amına").
+function atWordStart(hay, needle) {
+  for (let i = hay.indexOf(needle); i !== -1; i = hay.indexOf(needle, i + 1))
+    if (i === 0 || !/[\p{L}\p{N}]/u.test(hay[i - 1])) return true;
+  return false;
+}
+const hasKeyword = (s, k) => atWordStart(norm(s), norm(k)) || atWordStart(s.toLowerCase(), k.toLowerCase());
+const hasUrl = (s, x) => norm(s).includes(norm(x)) || s.toLowerCase().includes(x.toLowerCase());
 
 // Returns { type: 'url' | 'keyword', term } for the first hit, or null.
-// shortcut: plain substring match, so "kangal" also hits "kangallar"; switch to word boundaries if false positives annoy.
 function findBlocked(url, text, cfg) {
-  const u = norm(url), t = norm(text);
-  let term = cfg.urls.find(x => x && u.includes(norm(x)));
+  let term = cfg.urls.find(x => x && hasUrl(url, x));
   if (term) return { type: 'url', term };
-  term = cfg.keywords.find(k => k && t.includes(norm(k)));
+  term = cfg.keywords.find(k => k && hasKeyword(text, k));
   return term ? { type: 'keyword', term } : null;
+}
+
+// Lab PCs get lists and school name from the enterprise policy ("3rdparty" in policies.json, read via
+// storage.managed), so no PC needs setting up by hand. Policy lists are added to this PC's own lists.
+async function getConfig() {
+  const local = await browser.storage.local.get(DEFAULTS);
+  let m = {};
+  try { m = await browser.storage.managed.get(); } catch (e) { /* no policy for this add-on */ }
+  return {
+    keywords: [...local.keywords, ...(m.keywords || [])],
+    urls: [...local.urls, ...(m.urls || [])],
+    schoolName: m.schoolName || local.schoolName,
+    showTerm: m.showTerm ?? local.showTerm,
+    managedCount: (m.keywords || []).length + (m.urls || []).length,
+  };
 }
 
 // Filter file: one entry per line. "url,tiktok.com" / "kelime,kangal" (comma or semicolon, as Excel writes it);

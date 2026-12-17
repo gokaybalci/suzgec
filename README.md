@@ -27,36 +27,17 @@ The blocked page suggests 10 random Turkish Wikipedia articles (space, animals, 
 Süzgeç is an **Enterprise add-on** (`admin_install_only: true` in the manifest): Firefox installs it only through enterprise policy, so students cannot install, disable or remove it.
 
 1. Submit it on addons.mozilla.org through the **Enterprise** channel to get it signed (release Firefox only installs signed add-ons). Mozilla may ask for the source code; it must be sent within 14 days ([policy](https://extensionworkshop.com/documentation/publish/add-on-policies-for-enterprise/)).
-2. Force-install the signed `.xpi` with an enterprise policy (`policies.json` or Windows GPO):
-
-```json
-{
-  "policies": {
-    "ExtensionSettings": {
-      "suzgec@okul.local": {
-        "installation_mode": "force_installed",
-        "install_url": "file:///C:/path/to/suzgec.xpi"
-      }
-    },
-    "BlockAboutConfig": true,
-    "DisableDeveloperTools": true
-  }
-}
-```
-
-### Pardus lab with a shared folder (ortak klasör)
-
-1. Put the signed `suzgec.xpi` in the shared folder.
-2. Make sure every PC mounts it at the **same local path**. Firefox cannot open `smb://` links, only local paths. Then set that path in `install_url` in [deploy/policies.json](deploy/policies.json); the example uses `/mnt/ortak`.
-3. On each PC, copy the file as root (`firefox-esr` is Pardus's Firefox; if a PC has plain `firefox`, use `/etc/firefox/policies/` instead):
+2. Build the lab policy from the filter list. The list and school name travel inside the policy, so no PC needs setting up by hand:
 
    ```sh
-   sudo mkdir -p /usr/lib/firefox-esr/distribution
-   sudo cp /mnt/ortak/policies.json /usr/lib/firefox-esr/distribution/policies.json
+   node make-policy.js filtre-listesi.csv "Okul Adı"
    ```
 
-4. Restart Firefox and open `about:policies`: it should list ExtensionSettings as active. Then check that Süzgeç appears in `about:addons`.
+   This writes [deploy/policies.json](deploy/policies.json). It force-installs the add-on (also in private windows), blocks `about:config` and dev tools, and passes the lists to Süzgeç through the policy's `3rdparty` section. Policy lists are added to whatever a PC has in its own settings.
+3. Put the signed `suzgec.xpi`, `deploy/policies.json` and `deploy/install.sh` in the shared folder, then on each Pardus PC run as root: `sh "/path/to/shared/install.sh"`. It copies the add-on and policy to the local disk, so the filter works even when the share is not mounted.
 
-Updating: replace `suzgec.xpi` in the shared folder with a newer signed version (higher `version` in the manifest).
+Step-by-step guide in Turkish for the lab: [KURULUM.md](KURULUM.md).
+
+Only Firefox is filtered. If the PCs have other browsers (Chromium, etc.), remove them or block them separately.
 
 Blocking `about:debugging` / dev tools matters: from there anyone can read or edit the extension's storage, keyword list included.

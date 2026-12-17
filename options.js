@@ -37,7 +37,8 @@ $('login').onsubmit = async e => {
   $('showTerm').checked = s.showTerm;
   $('login').hidden = true;
   $('settings').hidden = false;
-  say('');
+  const { managedCount } = await getConfig();
+  say(managedCount ? `Okul politikasından ${managedCount} kelime/adres de uygulanıyor (burada görünmez, policies.json'dan değiştirilir).` : '');
 };
 
 // Excel on Turkish Windows saves CSV as Windows-1254, not UTF-8.

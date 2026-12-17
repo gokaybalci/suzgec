@@ -34,7 +34,7 @@ if (term) {
   p.hidden = false;
 }
 
-browser.storage.local.get({ schoolName: '' }).then(({ schoolName }) => {
+getConfig().then(({ schoolName }) => {
   if (!schoolName) return;
   const p = document.getElementById('school');
   p.textContent = schoolName;

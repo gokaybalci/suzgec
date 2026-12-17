@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<g transform="translate(0 -7)"><!-- drawing spans y 26–52; shift to center -->
+  <!-- handle -->
+  <path d="M50 29.5h10" stroke="#2b7a78" stroke-width="6" stroke-linecap="round"/>
+  <!-- bowl: half circle, center (28,30), r 22; everything below stays inside it -->
+  <path d="M6 30h44a22 22 0 0 1-44 0z" fill="#3aafa9"/>
+  <!-- holes -->
+  <g fill="#def2f1">
+    <circle cx="11" cy="36" r="1.5"/><circle cx="45" cy="36" r="1.5"/>
+    <circle cx="20" cy="48" r="1.5"/><circle cx="28" cy="49.5" r="1.5"/><circle cx="36" cy="48" r="1.5"/>
+  </g>
+  <!-- blush -->
+  <g fill="#ff8fa3" opacity=".7">
+    <ellipse cx="15" cy="42" rx="3.2" ry="2"/><ellipse cx="41" cy="42" rx="3.2" ry="2"/>
+  </g>
+  <!-- eyes with sparkle -->
+  <circle cx="21" cy="38" r="2.8" fill="#17252a"/><circle cx="22" cy="37" r="1" fill="#fff"/>
+  <circle cx="35" cy="38" r="2.8" fill="#17252a"/><circle cx="36" cy="37" r="1" fill="#fff"/>
+  <!-- smile -->
+  <path d="M24.5 42.5q3.5 3.5 7 0" fill="none" stroke="#17252a" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- rim -->
+  <rect x="3" y="26" width="50" height="7" rx="3.5" fill="#2b7a78"/>
+</g>
+</svg>

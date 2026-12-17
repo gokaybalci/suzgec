@@ -1,0 +1,12 @@
+{
+  "policies": {
+    "ExtensionSettings": {
+      "suzgec@okul.local": {
+        "installation_mode": "force_installed",
+        "install_url": "file:///mnt/ortak/suzgec.xpi"
+      }
+    },
+    "BlockAboutConfig": true,
+    "DisableDeveloperTools": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 2,
+  "name": "Süzgeç",
+  "version": "0.1.0",
+  "description": "Okul için anahtar kelime ve URL filtresi.",
+  "icons": { "48": "icon.svg", "96": "icon.svg" },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "suzgec@okul.local",
+      "data_collection_permissions": { "required": ["none"] },
+      "admin_install_only": true
+    }
+  },
+  "permissions": ["storage"],
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["match.js", "content.js"],
+    "run_at": "document_start"
+  }],
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "web_accessible_resources": ["blocked.html", "icon.svg"]
+}

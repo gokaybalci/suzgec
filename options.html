@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Süzgeç Ayarları</title>
+  <link rel="icon" href="icon.svg">
+  <style>
+    body { font: 16px system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #17252a; }
+    h1 { display: flex; align-items: center; gap: 12px; }
+    textarea { width: 100%; height: 160px; font: inherit; box-sizing: border-box; }
+    input, button { font: inherit; padding: 6px 10px; }
+    label { display: block; margin-top: 20px; font-weight: 600; }
+    small { color: #555; font-weight: normal; }
+    .wide { width: 100%; box-sizing: border-box; }
+    .check { font-weight: normal; }
+    #msg { color: #b00020; min-height: 1.4em; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <h1><img src="icon.svg" width="40" height="40" alt="">Süzgeç</h1>
+
+  <form id="login">
+    <label for="pw" id="login-title">Yönetici şifresi</label>
+    <input type="password" id="pw" autocomplete="current-password" required autofocus>
+    <button>Giriş</button>
+  </form>
+
+  <form id="settings" hidden>
+    <label for="school">Okul adı <small>(engelleme sayfasında görünür)</small></label>
+    <input id="school" class="wide">
+
+    <label class="check"><input type="checkbox" id="showTerm"> Engellenen kelimeyi/adresi engelleme sayfasında göster</label>
+
+    <label for="import">Filtre dosyası içe aktar <small>(.csv veya .txt — listelere eklenir, sonra Kaydet'e basın)</small></label>
+    <input type="file" id="import" accept=".csv,.txt,text/csv,text/plain">
+
+    <label for="keywords">Engellenen kelimeler <small>(her satıra bir tane)</small></label>
+    <textarea id="keywords"></textarea>
+
+    <label for="urls">Engellenen adresler <small>(her satıra bir tane, ör. instagram.com)</small></label>
+    <textarea id="urls"></textarea>
+
+    <label for="newpw">Yeni şifre <small>(değiştirmek istemiyorsanız boş bırakın)</small></label>
+    <input type="password" id="newpw" autocomplete="new-password" minlength="6">
+
+    <p><button>Kaydet</button></p>
+  </form>
+
+  <p id="msg" role="status"></p>
+
+  <script src="match.js"></script>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

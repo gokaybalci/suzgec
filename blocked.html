@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engellendi</title>
+  <link rel="icon" href="icon.svg">
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 18px/1.5 "Comic Sans MS", "Segoe UI", system-ui, sans-serif;
+           background: linear-gradient(160deg, #e0f7fa, #fff8e1); color: #17252a; text-align: center; }
+    main { width: 100%; max-width: 760px; box-sizing: border-box; padding: 32px 20px; }
+    #school { font-size: 20px; font-weight: 700; color: #2b7a78; margin: 0 0 8px; }
+    h1 { font-size: 56px; margin: 8px 0; color: #e65100; }
+    .term { display: inline-block; background: #fff; border: 2px dashed #e65100; border-radius: 12px; padding: 4px 14px; }
+    h2 { margin-top: 36px; font-size: 22px; }
+    /* 120px min → 5 per row on a normal screen, 2 rows of 5 */
+    ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+    a { display: block; height: 100%; box-sizing: border-box; background: #fff; border-radius: 14px; padding: 10px 6px;
+        color: #17252a; text-decoration: none; box-shadow: 0 3px 0 #b2dfdb; font-weight: 700; font-size: 14px; line-height: 1.3; }
+    a:hover, a:focus-visible { transform: translateY(-2px); box-shadow: 0 5px 0 #80cbc4; outline: 3px solid #2b7a78; }
+    .emoji { display: block; font-size: 28px; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="school" hidden></p>
+    <img src="icon.svg" width="110" height="110" alt="">
+    <h1>Engellendi</h1>
+    <p>Bu sayfa senin için uygun değil, o yüzden süzgecimize takıldı. 🙂</p>
+    <p id="term" hidden></p>
+    <p>Bir hata olduğunu düşünüyorsan öğretmenine söyleyebilirsin.</p>
+
+    <h2>Bunun yerine şunlara ne dersin?</h2>
+    <ul id="ideas"></ul>
+  </main>
+  <script src="blocked.js"></script>
+</body>
+</html>

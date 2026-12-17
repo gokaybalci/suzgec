@@ -4,7 +4,7 @@ Firefox extension for schools: blocks any page whose URL matches a blocked addre
 
 ## Try it
 
-1. Firefox → `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → pick `manifest.json`.
+1. `python build.py`, then Firefox → `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → pick `dist/suzgec-test.xpi`. (The real `suzgec.xpi` is policy-only, so Firefox refuses it outside a school policy.)
 2. `about:addons` → Süzgeç → **Preferences**. First visit asks you to set the admin password.
 3. Default keyword is `kangal`. Search for it and the result page gets blocked.
 

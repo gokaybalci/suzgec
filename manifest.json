@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Süzgeç",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Okullar için anahtar kelime ve adres filtresi. Engellenen sayfa yerine çocuklara uygun bir uyarı ve Vikipedi önerileri gösterir.",
   "icons": { "48": "icon.svg", "96": "icon.svg" },
   "browser_specific_settings": {

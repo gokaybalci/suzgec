@@ -1,14 +1,13 @@
 {
   "manifest_version": 2,
   "name": "Süzgeç",
-  "version": "0.1.0",
-  "description": "Okul için anahtar kelime ve URL filtresi.",
+  "version": "0.2.0",
+  "description": "Okullar için anahtar kelime ve adres filtresi. Engellenen sayfa yerine çocuklara uygun bir uyarı ve Vikipedi önerileri gösterir.",
   "icons": { "48": "icon.svg", "96": "icon.svg" },
   "browser_specific_settings": {
     "gecko": {
       "id": "suzgec@okul.local",
-      "data_collection_permissions": { "required": ["none"] },
-      "admin_install_only": true
+      "data_collection_permissions": { "required": ["none"] }
     }
   },
   "permissions": ["storage"],

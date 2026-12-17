@@ -29,4 +29,10 @@ const parsed = parseFilterFile([
 assert.deepEqual(parsed.keywords, ['kangal', 'kumar', 'sadece kelime']);
 assert.deepEqual(parsed.urls, ['tiktok.com', 'instagram.com']);
 assert.deepEqual(parsed.skipped, ['renk,mavi', 'url,']);
+// The shipped lists must parse cleanly.
+for (const f of ['temel-liste.csv', 'filtre-listesi.csv', 'ornek-filtre.csv']) {
+  const r = parseFilterFile(require('fs').readFileSync(require('path').join(__dirname, f), 'utf8'));
+  assert.deepEqual(r.skipped, [], f);
+  assert.ok(r.keywords.length + r.urls.length > 0, f);
+}
 console.log('ok');

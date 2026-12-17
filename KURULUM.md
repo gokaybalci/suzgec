@@ -1,23 +1,19 @@
 # Süzgeç – Laboratuvar Kurulumu (Pardus)
 
-## 1. Bir kez: eklentiyi Mozilla'ya imzalatın
+## 1. İmzalı eklentiyi indirin
 
-Firefox yalnızca Mozilla'nın imzaladığı eklentileri kurar.
-
-1. Bu bilgisayarda `python build.py` çalıştırın. `dist/suzgec.xpi` oluşur.
-2. https://addons.mozilla.org/developers/ adresinde Mozilla hesabınızla giriş yapın.
-3. **Submit a New Add-on** → dağıtım türü olarak **Enterprise** seçin → `dist/suzgec.xpi` dosyasını yükleyin.
-4. İmza e-postası gelince **My Submissions** sayfasından imzalı `.xpi` dosyasını indirin ve adını `suzgec.xpi` yapın.
+Firefox yalnızca Mozilla'nın imzaladığı eklentileri kurar. Süzgeç Firefox Eklentileri sitesinde herkese açıktır:
+eklenti sayfasında "Firefox'a ekle" düğmesine **sağ tıklayıp** "Bağlantıyı farklı kaydet" ile `.xpi` dosyasını indirin ve adını `suzgec.xpi` yapın.
 
 ## 2. Bu bilgisayarda: politika dosyasını hazırlayın
 
 Okulunuzun adını yazarak çalıştırın:
 
 ```
-node make-policy.js filtre-listesi.csv "Okulunuzun Adı"
+node make-policy.js "Okulunuzun Adı"
 ```
 
-`deploy/policies.json` oluşur. Filtre listesi ve okul adı bu dosyanın içindedir.
+`deploy/policies.json` oluşur. Temel liste (`temel-liste.csv`), okulunuza özel ek liste (`filtre-listesi.csv`) ve okul adı bu dosyanın içindedir.
 
 ## 3. Ortak klasöre üç dosyayı koyun
 
@@ -48,14 +44,14 @@ Bir bilgisayarda Firefox'ta:
 
 ## Listeyi değiştirmek
 
-1. `filtre-listesi.csv` dosyasını düzenleyin (Excel veya Not Defteri).
+1. `filtre-listesi.csv` (okula özel) veya `temel-liste.csv` (genel) dosyasını düzenleyin (Excel veya Not Defteri).
 2. Adım 2'deki komutu tekrar çalıştırın.
 3. Yeni `policies.json` dosyasını ortak klasöre koyun.
 4. Her bilgisayarda adım 4'teki tek satırı tekrar çalıştırın.
 
 ## Eklentiyi güncellemek
 
-`manifest.json` içindeki `version` değerini artırın, adım 1'i tekrarlayın, yeni imzalı `suzgec.xpi` dosyasını ortak klasöre koyun ve her bilgisayarda adım 4'ü tekrar çalıştırın.
+Yeni sürüm Firefox Eklentileri sitesine çıkınca Firefox internet varsa kendisi günceller. İnternet yoksa adım 1'i tekrarlayın, yeni `suzgec.xpi` dosyasını ortak klasöre koyun ve her bilgisayarda adım 4'ü tekrar çalıştırın.
 
 ## Bilinmesi gerekenler
 

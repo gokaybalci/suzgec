@@ -1,24 +1,26 @@
 // Builds deploy/policies.json for the lab from a filter list.
-// Usage: node make-policy.js <filtre.csv> ["Okul adı"]
-// e.g.   node make-policy.js filtre-listesi.csv "Atatürk İlkokulu"
+// Usage: node make-policy.js ["Okul adı"] [liste.csv ...]   (default lists: temel-liste.csv filtre-listesi.csv)
+// e.g.   node make-policy.js "Atatürk İlkokulu"
 // deploy/install.sh copies suzgec.xpi to this path on each PC, so the share need not be mounted at startup.
 const XPI_URL = 'file:///usr/local/share/suzgec/suzgec.xpi';
 const fs = require('fs');
 const path = require('path');
 const { parseFilterFile } = require('./match.js');
 
-const [csv, schoolName = ''] = process.argv.slice(2);
-if (!csv) {
-  console.error('Kullanım: node make-policy.js <filtre.csv> ["Okul adı"]');
-  process.exit(1);
-}
+const [schoolName = '', ...files] = process.argv.slice(2);
+const lists = files.length ? files : ['temel-liste.csv', 'filtre-listesi.csv'].map(f => path.join(__dirname, f));
 
-const buf = fs.readFileSync(csv);
-let text;
-try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
-catch { text = new TextDecoder('windows-1254').decode(buf); } // Excel on Turkish Windows
-const { keywords, urls, skipped } = parseFilterFile(text);
-if (skipped.length) console.warn('Atlanan satırlar:', skipped);
+const keywords = [], urls = [];
+for (const csv of lists) {
+  const buf = fs.readFileSync(csv);
+  let text;
+  try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+  catch { text = new TextDecoder('windows-1254').decode(buf); } // Excel on Turkish Windows
+  const parsed = parseFilterFile(text);
+  if (parsed.skipped.length) console.warn(csv, 'atlanan satırlar:', parsed.skipped);
+  for (const k of parsed.keywords) if (!keywords.includes(k)) keywords.push(k);
+  for (const u of parsed.urls) if (!urls.includes(u)) urls.push(u);
+}
 
 const id = JSON.parse(fs.readFileSync(path.join(__dirname, 'manifest.json'), 'utf8')).browser_specific_settings.gecko.id;
 const policy = {

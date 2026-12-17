@@ -47,11 +47,9 @@ function decode(buf) {
   catch { return new TextDecoder('windows-1254').decode(buf); }
 }
 
-// Adds the file's entries to the text boxes (no duplicates); nothing is stored until Kaydet.
-$('import').onchange = async () => {
-  const file = $('import').files[0];
-  if (!file) return;
-  const { keywords, urls, skipped } = parseFilterFile(decode(await file.arrayBuffer()));
+// Adds a filter file's entries to the text boxes (no duplicates); nothing is stored until Kaydet.
+function addEntries(text) {
+  const { keywords, urls, skipped } = parseFilterFile(text);
   const add = (id, items) => {
     const have = lines(id), before = have.length;
     for (const x of items) if (!have.includes(x)) have.push(x);
@@ -59,11 +57,20 @@ $('import').onchange = async () => {
     return have.length - before;
   };
   const k = add('keywords', keywords), u = add('urls', urls);
-  $('import').value = '';
   say(`${k} kelime ve ${u} adres eklendi.` +
       (skipped.length ? ` Anlaşılamayan ${skipped.length} satır atlandı: ${skipped.slice(0, 3).join(' | ')}` : '') +
       ' Kalıcı olması için Kaydet\'e basın.');
+}
+
+$('import').onchange = async () => {
+  const file = $('import').files[0];
+  if (!file) return;
+  addEntries(decode(await file.arrayBuffer()));
+  $('import').value = '';
 };
+
+// temel-liste.csv ships inside the add-on.
+$('base').onclick = async () => addEntries(await (await fetch('temel-liste.csv')).text());
 
 $('settings').onsubmit = async e => {
   e.preventDefault();

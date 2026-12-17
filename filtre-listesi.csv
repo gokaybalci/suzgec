@@ -1,48 +1,5 @@
 tür;değer
-# Süzgeç temel filtre listesi (okul).
-# Kelime, bir kelimenin başında eşleşir: "kumar" → "kumarhane" engellenir, "siktir" → "eksiktir" engellenmez.
-# Çok kısa köklerden kaçının: "sik" → "sikke", "am" → "ama" gibi yanlış engellemeler olur.
-
-# Yetişkin içerik
-kelime;porno
-kelime;pornografik
-kelime;erotik video
-kelime;erotik film
-kelime;seks videosu
-kelime;sex video
-kelime;çıplak video
-kelime;sikiş
-kelime;escort bayan
-
-# Küfür ve hakaret
-kelime;siktir
-kelime;orospu
-kelime;amına koy
-kelime;yarrak
-kelime;pezevenk
-kelime;kahpe
-kelime;şerefsiz
-
-# Kumar ve bahis
-kelime;casino
-kelime;kumarhane
-kelime;canlı bahis
-kelime;kaçak bahis
-kelime;bahis sitesi
-kelime;deneme bonusu
-kelime;slot oyna
-kelime;rulet oyna
-
-# Uyuşturucu
-kelime;bonzai
-kelime;uyuşturucu satın
-kelime;esrar satın
-kelime;kokain satın
-
-# Kendine zarar
-kelime;intihar yöntem
-kelime;kendine zarar verme yolları
-
+# Okula özel ek liste (temel listeye ek olarak). make-policy.js ikisini birleştirir.
 # Spor
 kelime;futbol
 
@@ -193,11 +150,3 @@ kelime;great dane
 kelime;mastiff
 kelime;pug
 kelime;saluki
-
-# Siteler
-url;pornhub.com
-url;xvideos.com
-url;xnxx.com
-url;onlyfans.com
-url;omegle
-url;chatroulette.com

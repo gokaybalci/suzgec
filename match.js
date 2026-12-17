@@ -1,5 +1,5 @@
 // Shared by content.js, options.html and test.js.
-const DEFAULTS = { keywords: ['kangal'], urls: [], schoolName: '', showTerm: false };
+const DEFAULTS = { keywords: [], urls: [], schoolName: '', showTerm: false };
 
 // Turkish lowercasing keeps ı and i apart ("sıkış" ≠ "sikiş"), but turns English "INSTAGRAM" into "ınstagram".
 // So text is lowercased both ways and a term matches if either way contains it.

@@ -20,6 +20,7 @@ node make-policy.js "Okulunuzun Adı"
 - imzalı `suzgec.xpi`
 - `deploy/policies.json`
 - `deploy/install.sh`
+- `deploy/anasayfa.html`, `deploy/oneriler.js`, `deploy/duvar/` ve `deploy/font/` klasörleri (Firefox açılış sayfası: Bing araması, 194 makalelik listeden rastgele 10 Vikipedi önerisi, rastgele duvar kâğıdı ve köşede okul adı)
 
 Öğrencilerin ortak klasörde bu dosyaları **değiştirememesi** gerekir (yalnızca okuma izni).
 
@@ -28,7 +29,7 @@ node make-policy.js "Okulunuzun Adı"
 Ortak klasörün o bilgisayardaki yolunu yazın. Yolu bilmiyorsanız dosya yöneticisinde klasörü açıp adres çubuğundan kopyalayın:
 
 ```
-sh "/ortak/klasörün/yolu/install.sh"
+sh /home/*/Masaüstü/"Ortak Klasör"/Policy/install.sh
 ```
 
 Ekranda `Süzgeç kuruldu.` yazmalı. Firefox'u kapatıp açın.

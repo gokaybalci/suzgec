@@ -3,6 +3,7 @@
 // e.g.   node make-policy.js "Atatürk İlkokulu"
 // deploy/install.sh copies suzgec.xpi to this path on each PC, so the share need not be mounted at startup.
 const XPI_URL = 'file:///usr/local/share/suzgec/suzgec.xpi';
+const HOME_URL = 'file:///usr/local/share/suzgec/anasayfa.html';
 const fs = require('fs');
 const path = require('path');
 const { parseFilterFile } = require('./match.js');
@@ -33,6 +34,12 @@ const policy = {
       },
     },
     '3rdparty': { Extensions: { [id]: { keywords, urls, schoolName, showTerm: false } } },
+    // Lab homepage (deploy/anasayfa.html): Bing search + Wikipedia ideas, school name in the URL.
+    Homepage: {
+      URL: HOME_URL + (schoolName ? '?okul=' + encodeURIComponent(schoolName) : ''),
+      Locked: true,
+      StartPage: 'homepage',
+    },
     BlockAboutConfig: true,
     DisableDeveloperTools: true,
   },

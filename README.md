@@ -35,7 +35,7 @@ Süzgeç is a public add-on on addons.mozilla.org. Any school can install it; th
    ```
 
    This writes [deploy/policies.json](deploy/policies.json). It force-installs the add-on (also in private windows), blocks `about:config` and dev tools, and passes the lists to Süzgeç through the policy's `3rdparty` section. Policy lists are added to whatever a PC has in its own settings.
-3. Put the signed `suzgec.xpi`, `deploy/policies.json` and `deploy/install.sh` in the shared folder, then on each Pardus PC run as root: `sh "/path/to/shared/install.sh"`. It copies the add-on and policy to the local disk, so the filter works even when the share is not mounted.
+3. Put the signed `suzgec.xpi`, `deploy/policies.json`, `deploy/install.sh`, `deploy/anasayfa.html`, `deploy/oneriler.js`, `deploy/duvar/` and `deploy/font/` (the locked Firefox homepage: Bing search with strict SafeSearch, 10 random picks from 194 Wikipedia articles, a random freely licensed wallpaper, school name in the corner) in the shared folder, then on each Pardus PC run as root: `sh "/path/to/shared/install.sh"`. It copies the add-on and policy to the local disk, so the filter works even when the share is not mounted.
 
 Step-by-step guide in Turkish for the lab: [KURULUM.md](KURULUM.md).
 

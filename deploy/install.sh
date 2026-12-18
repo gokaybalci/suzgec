@@ -11,13 +11,17 @@ ROOT="${ROOT:-}"
 DEST="$ROOT/usr/local/share/suzgec"   # make-policy.js points install_url here
 
 if [ -z "$ROOT" ] && [ "$(id -u)" -ne 0 ]; then echo "HATA: root olarak çalıştırın."; exit 1; fi
-for f in suzgec.xpi policies.json; do
+for f in suzgec.xpi policies.json anasayfa.html oneriler.js; do
   [ -f "$DIR/$f" ] || { echo "HATA: $DIR/$f bulunamadı."; exit 1; }
 done
 
 mkdir -p "$DEST"
-cp "$DIR/suzgec.xpi" "$DEST/suzgec.xpi"
-chmod 644 "$DEST/suzgec.xpi"
+cp "$DIR/suzgec.xpi" "$DIR/anasayfa.html" "$DIR/oneriler.js" "$DEST/"
+# Homepage wallpapers and font (optional folders)
+for sub in duvar font; do
+  if [ -d "$DIR/$sub" ]; then mkdir -p "$DEST/$sub" && cp "$DIR/$sub"/* "$DEST/$sub/"; fi
+done
+chmod -R a+rX "$DEST"
 
 # Firefox reads /etc/firefox/policies; Debian's firefox-esr also reads its distribution folder.
 mkdir -p "$ROOT/etc/firefox/policies"

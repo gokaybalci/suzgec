@@ -5,6 +5,10 @@
         "installation_mode": "force_installed",
         "install_url": "file:///usr/local/share/suzgec/suzgec.xpi",
         "private_browsing": true
+      },
+      "*": {
+        "installation_mode": "blocked",
+        "blocked_install_message": "Bu bilgisayarda eklenti kurulamaz."
       }
     },
     "3rdparty": {
@@ -66,6 +70,36 @@
       "Locked": true,
       "StartPage": "homepage"
     },
+    "WebsiteFilter": {
+      "Block": [
+        "*://*.pornhub.com/*",
+        "*://*.xvideos.com/*",
+        "*://*.xnxx.com/*",
+        "*://*.onlyfans.com/*",
+        "*://*.chatroulette.com/*"
+      ]
+    },
+    "DisableSafeMode": true,
+    "DisablePrivateBrowsing": true,
+    "Proxy": {
+      "Mode": "system",
+      "Locked": true
+    },
+    "DNSOverHTTPS": {
+      "Enabled": false,
+      "Locked": true
+    },
+    "SanitizeOnShutdown": {
+      "Cache": true,
+      "Cookies": true,
+      "Downloads": true,
+      "FormData": true,
+      "History": true,
+      "Sessions": true,
+      "Locked": true
+    },
+    "PasswordManagerEnabled": false,
+    "DisableFirefoxAccounts": true,
     "BlockAboutConfig": true,
     "DisableDeveloperTools": true
   }

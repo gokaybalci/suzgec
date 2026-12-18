@@ -23,6 +23,9 @@ for (const csv of lists) {
   for (const u of parsed.urls) if (!urls.includes(u)) urls.push(u);
 }
 
+// Plain domains ("pornhub.com") become WebsiteFilter patterns; words like "omegle" stay add-on only.
+const siteBlock = urls.filter(u => /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(u)).map(u => `*://*.${u}/*`);
+
 const id = JSON.parse(fs.readFileSync(path.join(__dirname, 'manifest.json'), 'utf8')).browser_specific_settings.gecko.id;
 const policy = {
   policies: {
@@ -32,6 +35,8 @@ const policy = {
         install_url: XPI_URL,
         private_browsing: true, // otherwise a private window skips the filter
       },
+      // No other add-ons: VPN/proxy add-ons would get around the filter.
+      '*': { installation_mode: 'blocked', blocked_install_message: 'Bu bilgisayarda eklenti kurulamaz.' },
     },
     '3rdparty': { Extensions: { [id]: { keywords, urls, schoolName, showTerm: false } } },
     // Lab homepage (deploy/anasayfa.html): Bing search + Wikipedia ideas, school name in the URL.
@@ -40,6 +45,17 @@ const policy = {
       Locked: true,
       StartPage: 'homepage',
     },
+    // Firefox's own URL block for the plain domains in the list: still blocks if the add-on ever stops.
+    WebsiteFilter: { Block: siteBlock },
+    // Close ways around the filter.
+    DisableSafeMode: true, // Troubleshoot Mode turns all add-ons off
+    DisablePrivateBrowsing: true,
+    Proxy: { Mode: 'system', Locked: true }, // keep the lab's network settings, students can't change them
+    DNSOverHTTPS: { Enabled: false, Locked: true }, // DNS goes through the lab gateway, not Firefox's own servers
+    // Shared PCs: nothing of one student is left for the next one when Firefox closes. Locked so it stays on.
+    SanitizeOnShutdown: { Cache: true, Cookies: true, Downloads: true, FormData: true, History: true, Sessions: true, Locked: true },
+    PasswordManagerEnabled: false,
+    DisableFirefoxAccounts: true,
     BlockAboutConfig: true,
     DisableDeveloperTools: true,
   },

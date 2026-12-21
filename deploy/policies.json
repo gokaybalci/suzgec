@@ -6,9 +6,9 @@
         "install_url": "file:///usr/local/share/suzgec/suzgec.xpi",
         "private_browsing": true
       },
-      "*": {
-        "installation_mode": "blocked",
-        "blocked_install_message": "Bu bilgisayarda eklenti kurulamaz."
+      "uBlock0@raymondhill.net": {
+        "installation_mode": "force_installed",
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi"
       }
     },
     "3rdparty": {
@@ -100,6 +100,7 @@
     },
     "PasswordManagerEnabled": false,
     "DisableFirefoxAccounts": true,
+    "TranslateEnabled": false,
     "BlockAboutConfig": true,
     "DisableDeveloperTools": true
   }

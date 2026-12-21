@@ -35,8 +35,11 @@ const policy = {
         install_url: XPI_URL,
         private_browsing: true, // otherwise a private window skips the filter
       },
-      // No other add-ons: VPN/proxy add-ons would get around the filter.
-      '*': { installation_mode: 'blocked', blocked_install_message: 'Bu bilgisayarda eklenti kurulamaz.' },
+      // uBlock Origin: ad and malware blocking, installed and updated from Mozilla; students can't remove it.
+      'uBlock0@raymondhill.net': {
+        installation_mode: 'force_installed',
+        install_url: 'https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi',
+      },
     },
     '3rdparty': { Extensions: { [id]: { keywords, urls, schoolName, showTerm: false } } },
     // Lab homepage (deploy/anasayfa.html): Bing search + Wikipedia ideas, school name in the URL.
@@ -56,6 +59,7 @@ const policy = {
     SanitizeOnShutdown: { Cache: true, Cookies: true, Downloads: true, FormData: true, History: true, Sessions: true, Locked: true },
     PasswordManagerEnabled: false,
     DisableFirefoxAccounts: true,
+    TranslateEnabled: false, // no Firefox page translation
     BlockAboutConfig: true,
     DisableDeveloperTools: true,
   },
